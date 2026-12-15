@@ -1,0 +1,52 @@
+.enquiry {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  padding: clamp(1.4rem, 4vw, 3.5rem);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: linear-gradient(140deg, #24190f, #15100b);
+}
+.enquiry h2 { font-size: clamp(2rem, 4vw, 3.2rem); }
+.enquiry p { color: var(--muted); margin-top: 1rem; }
+.enquiry ul { list-style: none; margin-top: 1.5rem; color: var(--muted); }
+.enquiry li { position: relative; padding: 0.4rem 0 0.4rem 1.7rem; }
+.enquiry li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.95rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--tape);
+}
+.enquiry li a { color: var(--cream); font-weight: 600; }
+
+.enquiry__form { display: grid; gap: 0.9rem; }
+.enquiry__field { display: grid; gap: 0.35rem; }
+.enquiry__field label { font-size: 0.82rem; font-weight: 500; color: var(--muted); }
+.enquiry__field input,
+.enquiry__field select,
+.enquiry__field textarea {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--cream);
+  font: inherit;
+  font-size: 1rem; /* ≥16px stops iOS zooming into inputs */
+}
+.enquiry__field select option { background: var(--bg); }
+.enquiry__field :focus {
+  outline: none;
+  border-color: var(--kraft);
+  box-shadow: 0 0 0 3px rgba(212, 165, 106, 0.18);
+}
+.enquiry__form .btn { margin-top: 0.3rem; }
+
+@media (max-width: 960px) {
+  .enquiry { grid-template-columns: 1fr; gap: 2rem; }
+}

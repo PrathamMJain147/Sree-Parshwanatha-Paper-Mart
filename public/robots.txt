@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://prathammjain147.github.io/Sree-Parshwanatha-Paper-Mart/sitemap.xml

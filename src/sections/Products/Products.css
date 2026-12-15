@@ -1,0 +1,92 @@
+/* Bento grid: one 2×2 feature tile, the rest 1×1 */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(210px, auto);
+  gap: 1rem;
+}
+
+.tile {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.6rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color 0.3s, transform 0.3s;
+}
+.tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(212, 165, 106, 0.16), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.tile:hover { border-color: rgba(212, 165, 106, 0.4); transform: translateY(-3px); }
+.tile:hover::before { opacity: 1; }
+.tile > * { position: relative; }
+
+.tile--big {
+  grid-column: span 2;
+  grid-row: span 2;
+  background: linear-gradient(160deg, #2a1e13, var(--card) 60%);
+}
+.tile--big h3 { font-size: clamp(1.8rem, 3vw, 2.6rem); max-width: 12rem; }
+.tile--big p { max-width: 22rem; }
+
+.tile__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: rgba(212, 165, 106, 0.12);
+  color: var(--kraft);
+}
+.tile h3 { font-size: 1.3rem; margin-bottom: 0.4rem; }
+.tile p { color: var(--muted); font-size: 0.94rem; }
+.tile__cta {
+  display: inline-flex;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  padding: 0.3rem 0; /* larger tap target */
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--kraft);
+}
+.tile__tag {
+  position: absolute;
+  top: 1.4rem;
+  right: 1.4rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid rgba(242, 193, 78, 0.35);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tape);
+}
+.tile__art {
+  position: absolute;
+  right: -30px;
+  bottom: -30px;
+  width: 62%;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+@media (max-width: 960px) {
+  .bento { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .bento { grid-template-columns: 1fr; grid-auto-rows: auto; }
+  .tile--big { grid-column: auto; grid-row: auto; min-height: 300px; }
+  .tile { flex-direction: row; align-items: flex-start; }
+  .tile--big { flex-direction: column; }
+  .tile__icon { flex: none; }
+}

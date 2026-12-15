@@ -1,0 +1,23 @@
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 3rem 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.footer__bigname {
+  font: 700 clamp(1.5rem, 5.6vw, 5.4rem) / 1 var(--font-head);
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(244, 234, 216, 0.16);
+  white-space: nowrap;
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+.footer__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.footer a:hover { color: var(--cream); }

@@ -1,0 +1,10 @@
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+.section-head h2 { font-size: clamp(2rem, 4.2vw, 3.4rem); max-width: 40rem; }
+.section-head p { color: var(--muted); max-width: 26rem; }

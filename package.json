@@ -1,0 +1,27 @@
+{
+  "name": "sree-parshwanatha-paper-mart",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Website for Sree Parshwanatha Paper Mart, Hassan",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "gh-pages": "^6.3.0",
+    "vite": "^8.4.3"
+  }
+}

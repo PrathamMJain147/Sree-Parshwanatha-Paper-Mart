@@ -1,0 +1,19 @@
+.marquee {
+  overflow: hidden;
+  padding: 1.4rem 0;
+  border-block: 1px solid var(--line);
+  background: var(--bg-2);
+}
+.marquee__track {
+  display: flex;
+  gap: 3rem;
+  width: max-content;
+  animation: marquee-slide 36s linear infinite;
+  font: 700 clamp(1.6rem, 3.4vw, 2.6rem) var(--font-head);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.marquee__item { color: transparent; -webkit-text-stroke: 1px rgba(244, 234, 216, 0.45); }
+.marquee__item:nth-of-type(4n + 1) { color: var(--kraft); -webkit-text-stroke: 0; }
+.marquee__sep { color: var(--kraft); }
+@keyframes marquee-slide { to { transform: translateX(-50%); } }
